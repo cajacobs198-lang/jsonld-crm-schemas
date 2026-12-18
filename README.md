@@ -136,3 +136,7 @@ Built for matching candidates to jobs, not for search-engine rich results:
 ## A note on relationship data
 
 `warm-paths` records who knows whom. Build that only from sources people agreed to: your CRM, your own team's opt-in network reviews, and contacts' public job changes. Don't scrape private networks. Every relationship carries a `saas:source` so you can tell where it came from.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
