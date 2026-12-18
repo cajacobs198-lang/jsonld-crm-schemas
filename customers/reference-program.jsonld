@@ -1,0 +1,126 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "sf": "https://data.yourco.example/ns/salesforce#",
+      "saas": "https://data.yourco.example/ns/saas#"
+    }
+  ],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://data.yourco.example/accounts/001Ab00000T3sVcAAB",
+      "name": "Summit Valley Clinics",
+      "sf:type": "Customer - Direct",
+      "saas:customerSince": "2024-03-01",
+      "saas:renewalDate": "2027-03-01",
+      "saas:arr": { "@type": "MonetaryAmount", "currency": "USD", "value": 96000 },
+      "saas:advocacy": {
+        "@type": "saas:AdvocacyProfile",
+        "saas:advocate": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+        "saas:status": "active",
+        "saas:consent": [
+          {
+            "@type": "saas:Consent",
+            "saas:activity": { "@id": "https://data.yourco.example/terms/advocacy-activities#reference-call" },
+            "saas:granted": true,
+            "saas:grantedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+            "saas:grantedOn": "2025-04-10",
+            "saas:validThrough": "2027-04-10",
+            "saas:limit": { "@type": "QuantitativeValue", "value": 2, "unitText": "per quarter" }
+          },
+          {
+            "@type": "saas:Consent",
+            "saas:activity": { "@id": "https://data.yourco.example/terms/advocacy-activities#case-study" },
+            "saas:granted": true,
+            "saas:grantedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+            "saas:grantedOn": "2025-07-01",
+            "saas:validThrough": "2027-07-01"
+          },
+          {
+            "@type": "saas:Consent",
+            "saas:activity": { "@id": "https://data.yourco.example/terms/advocacy-activities#logo-use" },
+            "saas:granted": true,
+            "saas:grantedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+            "saas:grantedOn": "2025-07-01",
+            "saas:validThrough": "2027-07-01"
+          },
+          {
+            "@type": "saas:Consent",
+            "saas:activity": { "@id": "https://data.yourco.example/terms/advocacy-activities#speaking" },
+            "saas:granted": false,
+            "saas:note": "Declined: no conference travel in 2026"
+          }
+        ],
+        "saas:benefit": [
+          "Seat on the customer advisory board",
+          "Early access to the union contract rules engine beta"
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB",
+      "name": "Priya Shah",
+      "jobTitle": "VP Finance",
+      "worksFor": { "@id": "https://data.yourco.example/accounts/001Ab00000T3sVcAAB" }
+    },
+
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://data.yourco.example/terms/advocacy-activities",
+      "name": "Advocacy activities",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/advocacy-activities#reference-call", "name": "Reference call with a prospect" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/advocacy-activities#case-study", "name": "Published case study" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/advocacy-activities#logo-use", "name": "Logo on website and decks" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/advocacy-activities#peer-review", "name": "Review on a peer-review site" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/advocacy-activities#speaking", "name": "Speaking at an event or webinar" }
+      ]
+    },
+
+    {
+      "@type": "Article",
+      "@id": "https://yourco.example/customers/summit-valley",
+      "headline": "How Summit Valley Clinics cut agency spend 31% in two quarters",
+      "about": { "@id": "https://data.yourco.example/accounts/001Ab00000T3sVcAAB" },
+      "datePublished": "2025-09-18",
+      "saas:activity": { "@id": "https://data.yourco.example/terms/advocacy-activities#case-study" },
+      "saas:approvedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" }
+    },
+    {
+      "@type": "Quotation",
+      "@id": "https://yourco.example/customers/summit-valley#quote",
+      "text": "We stopped treating agency nurses as the default. That's the whole story.",
+      "spokenByCharacter": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+      "isPartOf": { "@id": "https://yourco.example/customers/summit-valley" },
+      "saas:approvedOn": "2025-09-10",
+      "saas:approvedForExternalUse": true
+    },
+
+    {
+      "@type": "CommunicateAction",
+      "@id": "https://data.yourco.example/advocacy/summit-valley/2026-10-08",
+      "name": "Reference call",
+      "saas:activity": { "@id": "https://data.yourco.example/terms/advocacy-activities#reference-call" },
+      "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+      "recipient": { "@id": "https://data.yourco.example/contacts/003Ab00000iStUvAAB" },
+      "about": { "@id": "https://data.yourco.example/opportunities/006Ab00000K2qLmAAB" },
+      "startTime": "2026-10-08T15:00:00-07:00",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "saas:outcome": "Prospect was positive, but its champion left three weeks later"
+    },
+    {
+      "@type": "CommunicateAction",
+      "@id": "https://data.yourco.example/advocacy/summit-valley/2026-12-10",
+      "name": "Reference call",
+      "saas:activity": { "@id": "https://data.yourco.example/terms/advocacy-activities#reference-call" },
+      "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+      "recipient": { "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB" },
+      "about": { "@id": "https://data.yourco.example/opportunities/006Ab00000S8wXyAAB" },
+      "startTime": "2026-12-10T10:00:00-08:00",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "saas:outcome": "Economic buyer asked for the case-study numbers in writing"
+    }
+  ]
+}

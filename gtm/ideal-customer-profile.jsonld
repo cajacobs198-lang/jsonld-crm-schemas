@@ -1,0 +1,182 @@
+{
+  "@context": [
+    "https://schema.org",
+    { "saas": "https://data.yourco.example/ns/saas#" }
+  ],
+  "@graph": [
+    {
+      "@type": ["BusinessAudience", "saas:IdealCustomerProfile"],
+      "@id": "https://data.yourco.example/icp/multi-site-hospital-networks",
+      "name": "Multi-site hospital networks",
+      "audienceType": "Hospital networks and health systems with five or more facilities",
+      "geographicArea": [
+        { "@type": "Country", "name": "United States" },
+        { "@type": "Country", "name": "Canada" }
+      ],
+      "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 1000 },
+      "yearlyRevenue": { "@type": "QuantitativeValue", "minValue": 200000000, "unitText": "USD" },
+      "yearsInOperation": { "@type": "QuantitativeValue", "minValue": 5, "unitText": "years" },
+      "saas:naicsPrefix": ["622", "6214"],
+      "saas:version": "3.0",
+      "saas:effectiveFrom": "2026-12-01",
+      "saas:owner": {
+        "@type": "Person",
+        "@id": "https://data.yourco.example/users/005Ab000005qRsTAAU",
+        "name": "Noor Haddad",
+        "jobTitle": "Revenue Operations Lead"
+      },
+
+      "saas:criterion": [
+        {
+          "@type": "saas:FitCriterion",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#facilities",
+          "name": "Five or more facilities",
+          "saas:points": 25,
+          "saas:dataSource": "Firmographic enrichment"
+        },
+        {
+          "@type": "saas:FitCriterion",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#agency-spend",
+          "name": "Agency nursing spend above 5% of nursing labor cost",
+          "saas:points": 25,
+          "saas:dataSource": "Discovery call or public filings"
+        },
+        {
+          "@type": "saas:FitCriterion",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#ehr",
+          "name": "Runs Epic or Oracle Health as its EHR",
+          "saas:points": 20,
+          "saas:dataSource": "Technographic enrichment"
+        },
+        {
+          "@type": "saas:FitCriterion",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#vendor-renewal",
+          "name": "Current workforce-management contract ends within 12 months",
+          "saas:points": 14,
+          "saas:dataSource": "Discovery call"
+        },
+        {
+          "@type": "saas:FitCriterion",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#sso",
+          "name": "Uses Okta or Microsoft Entra ID for sign-in",
+          "saas:points": 10,
+          "saas:dataSource": "Technographic enrichment"
+        },
+        {
+          "@type": "saas:FitCriterion",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#parent",
+          "name": "Part of a parent system that owns more networks",
+          "saas:points": 6,
+          "saas:dataSource": "Account hierarchy"
+        }
+      ],
+
+      "saas:disqualifier": [
+        { "@type": "saas:Disqualifier", "name": "Fewer than three facilities" },
+        { "@type": "saas:Disqualifier", "name": "Scheduling outsourced under a multi-year managed-services contract" },
+        { "@type": "saas:Disqualifier", "name": "Requires FedRAMP High authorization" }
+      ],
+
+      "saas:tierScheme": {
+        "@type": "DefinedTermSet",
+        "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#tiers",
+        "name": "ICP tiers",
+        "hasDefinedTerm": [
+          {
+            "@type": "DefinedTerm",
+            "name": "Tier 1",
+            "termCode": "T1",
+            "saas:minScore": 80,
+            "saas:motion": "Named account executive and solutions engineer; executive sponsor from the first meeting"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Tier 2",
+            "termCode": "T2",
+            "saas:minScore": 60,
+            "saas:motion": "Pooled account executives; start with a product-led trial"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Tier 3",
+            "termCode": "T3",
+            "saas:minScore": 0,
+            "saas:motion": "Marketing nurture only"
+          }
+        ]
+      },
+
+      "saas:persona": [
+        {
+          "@type": "Audience",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#persona-budget-owner",
+          "name": "The staffing-budget owner",
+          "audienceType": "Chief Nursing Officer",
+          "saas:buyingRole": "Economic Buyer",
+          "saas:jobToBeDone": [
+            "Cut agency spend without worsening nurse-to-patient ratios",
+            "Show the board a credible staffing plan"
+          ],
+          "saas:trigger": ["New fiscal-year budget", "Accreditation survey on the calendar", "Nurse turnover above 20%"],
+          "saas:frequents": [{ "@type": "Organization", "name": "American Organization for Nursing Leadership" }],
+          "saas:messageThatLands": "Every agency shift you don't book is margin you keep."
+        },
+        {
+          "@type": "Audience",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#persona-schedule-fixer",
+          "name": "The schedule fixer",
+          "audienceType": "Director of Nursing Operations",
+          "saas:buyingRole": "Champion",
+          "saas:jobToBeDone": ["Fill every shift before Friday", "Stop rebuilding schedules by hand"],
+          "saas:trigger": ["Unit-manager burnout", "A failed float-pool rollout"],
+          "saas:messageThatLands": "Publish next month's schedule in an afternoon."
+        },
+        {
+          "@type": "Audience",
+          "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#persona-gatekeeper",
+          "name": "The integration gatekeeper",
+          "audienceType": "Director of IT Applications",
+          "saas:buyingRole": "Technical Buyer",
+          "saas:jobToBeDone": ["Keep the EHR as the source of truth", "Pass security review with no exceptions"],
+          "saas:trigger": ["EHR upgrade", "New single sign-on mandate"],
+          "saas:messageThatLands": "Two-way EHR sync and SCIM provisioning, with no custom code."
+        }
+      ]
+    },
+
+    {
+      "@type": "saas:IcpAssessment",
+      "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB/icp-assessment/2026-12-15",
+      "saas:account": { "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB" },
+      "saas:profile": { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks" },
+      "saas:asOf": "2026-12-15",
+      "saas:criterionMet": [
+        { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#facilities" },
+        { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#agency-spend" },
+        { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#ehr" },
+        { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#sso" },
+        { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#parent" }
+      ],
+      "saas:criterionMissed": [
+        { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#vendor-renewal" }
+      ],
+      "saas:personaCoverage": [
+        {
+          "@type": "saas:PersonaMatch",
+          "saas:persona": { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#persona-budget-owner" },
+          "saas:contact": { "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB" }
+        },
+        {
+          "@type": "saas:PersonaMatch",
+          "saas:persona": { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#persona-schedule-fixer" },
+          "saas:contact": { "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB" }
+        },
+        {
+          "@type": "saas:PersonaMatch",
+          "saas:persona": { "@id": "https://data.yourco.example/icp/multi-site-hospital-networks#persona-gatekeeper" },
+          "saas:contact": { "@id": "https://data.yourco.example/contacts/003Ab00000cUvWxAAB" }
+        }
+      ]
+    }
+  ]
+}

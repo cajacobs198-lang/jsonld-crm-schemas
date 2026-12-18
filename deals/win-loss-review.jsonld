@@ -1,0 +1,143 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "sf": "https://data.yourco.example/ns/salesforce#",
+      "saas": "https://data.yourco.example/ns/saas#",
+      "meddpicc": "https://data.yourco.example/ns/meddpicc#"
+    }
+  ],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://data.yourco.example/accounts/001Ab00000L4kRhAAB",
+      "name": "Lakeshore Regional Health",
+      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 2600 },
+      "sf:type": "Prospect"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://data.yourco.example/contacts/003Ab00000iStUvAAB",
+      "name": "Carlos Mendes",
+      "jobTitle": "VP Patient Care Services",
+      "worksFor": { "@id": "https://data.yourco.example/accounts/001Ab00000L4kRhAAB" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://data.yourco.example/competitors/rivalco",
+      "name": "RivalCo Workforce",
+      "url": "https://rivalco.example"
+    },
+
+    {
+      "@type": "sf:Opportunity",
+      "@id": "https://data.yourco.example/opportunities/006Ab00000K2qLmAAB",
+      "name": "Lakeshore Regional Health: Workforce Scheduling (land)",
+      "sf:account": { "@id": "https://data.yourco.example/accounts/001Ab00000L4kRhAAB" },
+      "sf:type": "New Customer",
+      "sf:stageName": "Closed Lost",
+      "sf:closeDate": "2026-10-30",
+      "sf:amount": { "@type": "MonetaryAmount", "currency": "USD", "value": 180000 },
+      "saas:wonBy": { "@id": "https://data.yourco.example/competitors/rivalco" },
+      "meddpicc:history": [
+        {
+          "@type": "meddpicc:Snapshot",
+          "meddpicc:asOf": "2026-06-15",
+          "sf:stageName": "Needs Analysis",
+          "meddpicc:metrics": 1, "meddpicc:economicBuyer": 1, "meddpicc:decisionCriteria": 1, "meddpicc:decisionProcess": 1,
+          "meddpicc:paperProcess": 0, "meddpicc:identifiedPain": 2, "meddpicc:champion": 2, "meddpicc:competition": 1
+        },
+        {
+          "@type": "meddpicc:Snapshot",
+          "meddpicc:asOf": "2026-08-20",
+          "sf:stageName": "Proposal/Price Quote",
+          "meddpicc:metrics": 2, "meddpicc:economicBuyer": 2, "meddpicc:decisionCriteria": 2, "meddpicc:decisionProcess": 2,
+          "meddpicc:paperProcess": 1, "meddpicc:identifiedPain": 3, "meddpicc:champion": 3, "meddpicc:competition": 2
+        },
+        {
+          "@type": "meddpicc:Snapshot",
+          "meddpicc:asOf": "2026-10-01",
+          "sf:stageName": "Negotiation/Review",
+          "meddpicc:metrics": 2, "meddpicc:economicBuyer": 2, "meddpicc:decisionCriteria": 2, "meddpicc:decisionProcess": 1,
+          "meddpicc:paperProcess": 1, "meddpicc:identifiedPain": 3, "meddpicc:champion": 0, "meddpicc:competition": 1,
+          "meddpicc:note": "Champion left the company on 2026-09-30; no second champion in place."
+        }
+      ]
+    },
+
+    {
+      "@type": "Review",
+      "@id": "https://data.yourco.example/win-loss/lakeshore-2026-11",
+      "name": "Win-loss interview: Lakeshore Regional Health",
+      "itemReviewed": { "@id": "https://data.yourco.example/opportunities/006Ab00000K2qLmAAB" },
+      "author": { "@id": "https://data.yourco.example/contacts/003Ab00000iStUvAAB" },
+      "contributor": { "@type": "Person", "name": "Ines Albrecht", "jobTitle": "Product Marketing Manager" },
+      "datePublished": "2026-11-12",
+      "reviewBody": "The buying team preferred our product and sales team, but lost its internal advocate late in the cycle and chose the vendor that already handled union contract rules.",
+      "reviewRating": [
+        { "@type": "Rating", "reviewAspect": "Product fit", "ratingValue": 4, "bestRating": 5, "worstRating": 1 },
+        { "@type": "Rating", "reviewAspect": "Integrations", "ratingValue": 4, "bestRating": 5, "worstRating": 1 },
+        { "@type": "Rating", "reviewAspect": "Sales team", "ratingValue": 5, "bestRating": 5, "worstRating": 1 },
+        { "@type": "Rating", "reviewAspect": "Price and packaging", "ratingValue": 2, "bestRating": 5, "worstRating": 1 },
+        { "@type": "Rating", "reviewAspect": "Implementation plan", "ratingValue": 2, "bestRating": 5, "worstRating": 1 }
+      ],
+      "positiveNotes": {
+        "@type": "ItemList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Nurses preferred our mobile app to every other option" },
+          { "@type": "ListItem", "position": 2, "name": "Sales team understood clinical staffing, not just software" }
+        ]
+      },
+      "negativeNotes": {
+        "@type": "ItemList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "No way to encode union contract rules" },
+          { "@type": "ListItem", "position": 2, "name": "Per-seat price about 20% above RivalCo" },
+          { "@type": "ListItem", "position": 3, "name": "Rollout plan assumed more IT time than Lakeshore had" }
+        ]
+      },
+      "saas:outcome": "lost",
+      "saas:primaryReason": { "@id": "https://data.yourco.example/terms/loss-reasons#missing-capability" },
+      "saas:secondaryReason": [
+        { "@id": "https://data.yourco.example/terms/loss-reasons#champion-departure" },
+        { "@id": "https://data.yourco.example/terms/loss-reasons#price" }
+      ],
+      "saas:missingCapability": { "@id": "https://data.yourco.example/features/union-rules-engine" },
+      "saas:lesson": [
+        "Have a second champion in place before the Proposal stage",
+        "Ask about union contracts in discovery for any unionized health system",
+        "Offer a phased rollout plan when IT capacity is the constraint"
+      ]
+    },
+    {
+      "@type": "Quotation",
+      "@id": "https://data.yourco.example/win-loss/lakeshore-2026-11#quote-champion",
+      "text": "When Mia left, nobody on our side could carry it through finance. And RivalCo already handled our union rules.",
+      "spokenByCharacter": { "@id": "https://data.yourco.example/contacts/003Ab00000iStUvAAB" },
+      "isPartOf": { "@id": "https://data.yourco.example/win-loss/lakeshore-2026-11" },
+      "saas:approvedForExternalUse": false
+    },
+    {
+      "@type": "Quotation",
+      "@id": "https://data.yourco.example/win-loss/lakeshore-2026-11#quote-rollout",
+      "text": "Show us a rollout that needs half the IT hours and price matters a lot less.",
+      "spokenByCharacter": { "@id": "https://data.yourco.example/contacts/003Ab00000iStUvAAB" },
+      "isPartOf": { "@id": "https://data.yourco.example/win-loss/lakeshore-2026-11" },
+      "saas:approvedForExternalUse": false
+    },
+
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://data.yourco.example/terms/loss-reasons",
+      "name": "Win-loss reasons",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/loss-reasons#missing-capability", "name": "Missing capability", "termCode": "CAP" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/loss-reasons#price", "name": "Price or packaging", "termCode": "PRICE" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/loss-reasons#champion-departure", "name": "Champion left", "termCode": "CHAMP" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/loss-reasons#status-quo", "name": "Stayed with the status quo", "termCode": "SQ" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/loss-reasons#timing", "name": "Timing or budget freeze", "termCode": "TIME" },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/loss-reasons#implementation-risk", "name": "Implementation risk", "termCode": "IMPL" }
+      ]
+    }
+  ]
+}

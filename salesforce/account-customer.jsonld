@@ -99,7 +99,7 @@
             "@type": "Person",
             "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB",
             "name": "Elena Park",
-            "jobTitle": "Chief Medical Information Officer"
+            "jobTitle": "Chief Nursing Officer"
           }
         },
         {
@@ -109,7 +109,7 @@
             "@type": "Person",
             "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB",
             "name": "Ravi Menon",
-            "jobTitle": "Director, Clinical Applications"
+            "jobTitle": "Director, Nursing Operations"
           }
         }
       ],

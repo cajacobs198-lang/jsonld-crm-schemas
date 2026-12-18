@@ -1,0 +1,117 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "sf": "https://data.yourco.example/ns/salesforce#",
+      "saas": "https://data.yourco.example/ns/saas#"
+    }
+  ],
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://data.yourco.example/products/platform",
+      "name": "YourCo Platform",
+      "applicationCategory": "BusinessApplication"
+    },
+
+    {
+      "@type": ["CreativeWork", "saas:Feature"],
+      "@id": "https://data.yourco.example/features/union-rules-engine",
+      "name": "Union contract rules engine",
+      "description": "Encode union contract rules (seniority bidding, mandatory rest, overtime caps) and enforce them when schedules are built.",
+      "isPartOf": { "@id": "https://data.yourco.example/products/platform" },
+      "creativeWorkStatus": "In development",
+      "saas:targetReleaseDate": "2027-05-15",
+      "saas:productOwner": { "@type": "Person", "name": "Kenji Watanabe", "jobTitle": "Group Product Manager" }
+    },
+    {
+      "@type": ["CreativeWork", "saas:Feature"],
+      "@id": "https://data.yourco.example/features/epic-float-pool-sync",
+      "name": "Two-way Epic sync for float-pool staff",
+      "description": "Keep float-pool assignments in step between the EHR and published schedules, in both directions.",
+      "isPartOf": { "@id": "https://data.yourco.example/products/platform" },
+      "creativeWorkStatus": "Planned",
+      "saas:targetReleaseDate": "2027-09-30",
+      "saas:productOwner": { "@type": "Person", "name": "Kenji Watanabe", "jobTitle": "Group Product Manager" }
+    },
+
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://data.yourco.example/terms/demand-priority",
+      "name": "Feature demand priority",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/demand-priority#blocker", "name": "Blocker: no deal or renewal without it", "saas:weight": 1.0 },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/demand-priority#important", "name": "Important: weighs on the decision", "saas:weight": 0.5 },
+        { "@type": "DefinedTerm", "@id": "https://data.yourco.example/terms/demand-priority#nice-to-have", "name": "Nice to have", "saas:weight": 0.1 }
+      ]
+    },
+
+    {
+      "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB",
+      "seeks": [
+        { "@id": "https://data.yourco.example/demand/brightline-union-rules" },
+        { "@id": "https://data.yourco.example/demand/brightline-float-pool" }
+      ]
+    },
+    {
+      "@id": "https://data.yourco.example/accounts/001Ab00000L4kRhAAB",
+      "seeks": { "@id": "https://data.yourco.example/demand/lakeshore-union-rules" }
+    },
+    {
+      "@id": "https://data.yourco.example/accounts/001Ab00000T3sVcAAB",
+      "seeks": { "@id": "https://data.yourco.example/demand/summit-valley-union-rules" }
+    },
+    {
+      "@id": "https://data.yourco.example/accounts/001Ab00000N7gHtAAB",
+      "seeks": { "@id": "https://data.yourco.example/demand/northgate-union-rules" }
+    },
+
+    {
+      "@type": "Demand",
+      "@id": "https://data.yourco.example/demand/brightline-union-rules",
+      "itemOffered": { "@id": "https://data.yourco.example/features/union-rules-engine" },
+      "validThrough": "2027-02-27",
+      "saas:priority": { "@id": "https://data.yourco.example/terms/demand-priority#important" },
+      "saas:linkedOpportunity": { "@id": "https://data.yourco.example/opportunities/006Ab00000S8wXyAAB" },
+      "saas:requestedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB" },
+      "saas:evidence": "Raised in the technical evaluation: 2 of 14 facilities have unionized nursing staff."
+    },
+    {
+      "@type": "Demand",
+      "@id": "https://data.yourco.example/demand/brightline-float-pool",
+      "itemOffered": { "@id": "https://data.yourco.example/features/epic-float-pool-sync" },
+      "validThrough": "2027-02-27",
+      "saas:priority": { "@id": "https://data.yourco.example/terms/demand-priority#important" },
+      "saas:linkedOpportunity": { "@id": "https://data.yourco.example/opportunities/006Ab00000S8wXyAAB" },
+      "saas:requestedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000cUvWxAAB" },
+      "saas:evidence": "Decision criterion 'Two-way Epic staff data integration' is rated parity; this would make it strong."
+    },
+    {
+      "@type": "Demand",
+      "@id": "https://data.yourco.example/demand/lakeshore-union-rules",
+      "itemOffered": { "@id": "https://data.yourco.example/features/union-rules-engine" },
+      "saas:priority": { "@id": "https://data.yourco.example/terms/demand-priority#blocker" },
+      "saas:linkedOpportunity": { "@id": "https://data.yourco.example/opportunities/006Ab00000K2qLmAAB" },
+      "saas:evidence": "Primary loss reason in the win-loss interview."
+    },
+    {
+      "@type": "Demand",
+      "@id": "https://data.yourco.example/demand/summit-valley-union-rules",
+      "itemOffered": { "@id": "https://data.yourco.example/features/union-rules-engine" },
+      "validThrough": "2027-03-01",
+      "saas:priority": { "@id": "https://data.yourco.example/terms/demand-priority#important" },
+      "saas:linkedAccountArr": { "@id": "https://data.yourco.example/accounts/001Ab00000T3sVcAAB" },
+      "saas:requestedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" },
+      "saas:evidence": "Two new clinics joining in 2027 have union contracts; raised in the last business review."
+    },
+    {
+      "@type": "Demand",
+      "@id": "https://data.yourco.example/demand/northgate-union-rules",
+      "itemOffered": { "@id": "https://data.yourco.example/features/union-rules-engine" },
+      "saas:priority": { "@id": "https://data.yourco.example/terms/demand-priority#blocker" },
+      "saas:linkedOpportunity": { "@id": "https://data.yourco.example/opportunities/006Ab00000N9pQrAAB" },
+      "saas:requestedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000gKlMnAAB" },
+      "saas:evidence": "First thing the new CNO asked about; she saw the gap cost us Lakeshore."
+    }
+  ]
+}

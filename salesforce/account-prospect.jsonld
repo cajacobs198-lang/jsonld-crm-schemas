@@ -436,7 +436,7 @@
           },
           {
             "@type": "meddpicc:CompetitivePosition",
-            "meddpicc:organization": { "@type": "Organization", "name": "RivalCo Workforce", "url": "https://rivalco.example" },
+            "meddpicc:organization": { "@type": "Organization", "@id": "https://data.yourco.example/competitors/rivalco", "name": "RivalCo Workforce", "url": "https://rivalco.example" },
             "meddpicc:status": "shortlisted",
             "meddpicc:theirEdge": "Already used by the parent organization",
             "meddpicc:ourEdge": "Native Epic integration and faster rollout"

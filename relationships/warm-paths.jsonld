@@ -1,0 +1,221 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "sf": "https://data.yourco.example/ns/salesforce#",
+      "saas": "https://data.yourco.example/ns/saas#",
+      "meddpicc": "https://data.yourco.example/ns/meddpicc#"
+    }
+  ],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://data.yourco.example/#org",
+      "name": "YourCo"
+    },
+
+    {
+      "@type": "Person",
+      "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB",
+      "name": "Daniel Okoro",
+      "jobTitle": "Chief Financial Officer",
+      "worksFor": { "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB" },
+      "alumniOf": {
+        "@type": "EmployeeRole",
+        "roleName": "VP Finance",
+        "startDate": "2015-01",
+        "endDate": "2020-06",
+        "alumniOf": {
+          "@type": "Organization",
+          "@id": "https://data.yourco.example/orgs/mercy-west",
+          "name": "Mercy West Health"
+        }
+      },
+      "memberOf": {
+        "@type": "OrganizationRole",
+        "roleName": "Board member",
+        "startDate": "2019",
+        "endDate": "2023",
+        "memberOf": {
+          "@type": "Organization",
+          "@id": "https://data.yourco.example/orgs/pacific-health-alliance",
+          "name": "Pacific Health Alliance"
+        }
+      }
+    },
+
+    {
+      "@type": "Person",
+      "@id": "https://data.yourco.example/people/lena-ward",
+      "name": "Lena Ward",
+      "jobTitle": "Independent board director",
+      "memberOf": [
+        {
+          "@type": "OrganizationRole",
+          "roleName": "Board director",
+          "startDate": "2024",
+          "memberOf": { "@id": "https://data.yourco.example/#org" }
+        },
+        {
+          "@type": "OrganizationRole",
+          "roleName": "Board member",
+          "startDate": "2018",
+          "endDate": "2023",
+          "memberOf": { "@id": "https://data.yourco.example/orgs/pacific-health-alliance" }
+        }
+      ],
+      "knows": {
+        "@type": "Role",
+        "roleName": "Fellow board member",
+        "startDate": "2019",
+        "endDate": "2023",
+        "saas:strength": "strong",
+        "saas:lastInteraction": "2026-09-14",
+        "saas:source": "Self-reported in quarterly network review",
+        "knows": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" }
+      }
+    },
+
+    {
+      "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB",
+      "alumniOf": {
+        "@type": "EmployeeRole",
+        "roleName": "Finance Director",
+        "startDate": "2016-03",
+        "endDate": "2021-08",
+        "alumniOf": { "@id": "https://data.yourco.example/orgs/mercy-west" }
+      },
+      "knows": {
+        "@type": "Role",
+        "roleName": "Former colleague",
+        "startDate": "2016",
+        "endDate": "2020",
+        "saas:strength": "medium",
+        "saas:lastInteraction": "2025-05-02",
+        "saas:source": "Shared employer, confirmed by the advocate",
+        "knows": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" }
+      }
+    },
+
+    {
+      "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB",
+      "colleague": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" },
+      "knows": {
+        "@type": "Role",
+        "roleName": "Internal colleague",
+        "saas:strength": "weak",
+        "saas:source": "Champion says they have never worked together directly",
+        "knows": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" }
+      }
+    },
+
+    {
+      "@type": ["ItemList", "saas:IntroPath"],
+      "@id": "https://data.yourco.example/intro-paths/brightline-cfo-board",
+      "name": "Board director to CFO",
+      "saas:target": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" },
+      "saas:forOpportunity": { "@id": "https://data.yourco.example/opportunities/006Ab00000S8wXyAAB" },
+      "saas:fillsGap": "MEDDPICC decision process: CFO budget approval had no named contact",
+      "saas:pathStrength": "strong",
+      "saas:recommended": true,
+      "saas:ask": "Lena sends a two-line intro framing the agency-spend business case",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@id": "https://data.yourco.example/users/005Ab000001aBcDAAU" } },
+        { "@type": "ListItem", "position": 2, "item": { "@id": "https://data.yourco.example/people/lena-ward" } },
+        { "@type": "ListItem", "position": 3, "item": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" } }
+      ]
+    },
+    {
+      "@type": ["ItemList", "saas:IntroPath"],
+      "@id": "https://data.yourco.example/intro-paths/brightline-cfo-customer",
+      "name": "Customer advocate to CFO (former colleagues)",
+      "saas:target": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" },
+      "saas:forOpportunity": { "@id": "https://data.yourco.example/opportunities/006Ab00000S8wXyAAB" },
+      "saas:pathStrength": "medium",
+      "saas:recommended": false,
+      "saas:ask": "Priya shares how Summit Valley built its agency-spend business case",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@id": "https://data.yourco.example/users/005Ab000002eFgHAAU" } },
+        { "@type": "ListItem", "position": 2, "item": { "@id": "https://data.yourco.example/contacts/003Ab00000hOpQrAAB" } },
+        { "@type": "ListItem", "position": 3, "item": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" } }
+      ]
+    },
+    {
+      "@type": ["ItemList", "saas:IntroPath"],
+      "@id": "https://data.yourco.example/intro-paths/brightline-cfo-champion",
+      "name": "Champion to CFO (same company)",
+      "saas:target": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" },
+      "saas:forOpportunity": { "@id": "https://data.yourco.example/opportunities/006Ab00000S8wXyAAB" },
+      "saas:pathStrength": "weak",
+      "saas:recommended": false,
+      "saas:ask": "Ravi asks for 20 minutes on the CFO's calendar",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@id": "https://data.yourco.example/users/005Ab000001aBcDAAU" } },
+        { "@type": "ListItem", "position": 2, "item": { "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB" } },
+        { "@type": "ListItem", "position": 3, "item": { "@id": "https://data.yourco.example/contacts/003Ab00000fGhIjAAB" } }
+      ]
+    },
+
+    {
+      "@type": "Person",
+      "@id": "https://data.yourco.example/contacts/003Ab00000gKlMnAAB",
+      "name": "Mia Torres",
+      "jobTitle": "Chief Nursing Officer",
+      "worksFor": {
+        "@type": "EmployeeRole",
+        "roleName": "Chief Nursing Officer",
+        "startDate": "2026-11-03",
+        "worksFor": { "@id": "https://data.yourco.example/accounts/001Ab00000N7gHtAAB" }
+      },
+      "alumniOf": {
+        "@type": "EmployeeRole",
+        "roleName": "Director, Nursing Operations",
+        "startDate": "2019-04",
+        "endDate": "2026-09-30",
+        "alumniOf": { "@id": "https://data.yourco.example/accounts/001Ab00000L4kRhAAB" }
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://data.yourco.example/accounts/001Ab00000N7gHtAAB",
+      "name": "Northgate Health",
+      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 3100 },
+      "sf:type": "Prospect",
+      "sf:accountSource": "Champion Job Change"
+    },
+    {
+      "@type": "saas:JobChangeSignal",
+      "@id": "https://data.yourco.example/signals/job-change/mia-torres-2026-11",
+      "saas:person": { "@id": "https://data.yourco.example/contacts/003Ab00000gKlMnAAB" },
+      "saas:from": { "@id": "https://data.yourco.example/accounts/001Ab00000L4kRhAAB" },
+      "saas:to": { "@id": "https://data.yourco.example/accounts/001Ab00000N7gHtAAB" },
+      "saas:detectedOn": "2026-11-10",
+      "saas:source": "Contact-tracking enrichment",
+      "saas:priorRelationship": { "@id": "https://data.yourco.example/opportunities/006Ab00000K2qLmAAB" },
+      "saas:newRoleHasBudget": true,
+      "saas:spawned": { "@id": "https://data.yourco.example/opportunities/006Ab00000N9pQrAAB" }
+    },
+    {
+      "@type": "sf:Opportunity",
+      "@id": "https://data.yourco.example/opportunities/006Ab00000N9pQrAAB",
+      "name": "Northgate Health: Workforce Scheduling (land)",
+      "sf:account": { "@id": "https://data.yourco.example/accounts/001Ab00000N7gHtAAB" },
+      "sf:type": "New Customer",
+      "sf:leadSource": "Champion Job Change",
+      "sf:stageName": "Prospecting",
+      "sf:closeDate": "2027-06-30",
+      "sf:amount": { "@type": "MonetaryAmount", "currency": "USD", "value": 150000 },
+      "meddpicc:champion": {
+        "@type": "meddpicc:Champion",
+        "meddpicc:score": 2,
+        "meddpicc:person": { "@id": "https://data.yourco.example/contacts/003Ab00000gKlMnAAB" },
+        "meddpicc:status": "tested",
+        "meddpicc:evidence": "Championed us at Lakeshore; now CNO with budget authority.",
+        "meddpicc:gap": "Six weeks into the job, with no internal network yet. Find a second champion early."
+      }
+    }
+  ]
+}
