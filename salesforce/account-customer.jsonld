@@ -1,0 +1,247 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "sf": "https://data.yourco.example/ns/salesforce#",
+      "saas": "https://data.yourco.example/ns/saas#"
+    }
+  ],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB",
+      "identifier": [
+        { "@type": "PropertyValue", "propertyID": "salesforce:Account.Id", "value": "001Ab00000Q1xYzAAB" },
+        { "@type": "PropertyValue", "propertyID": "stripe:customer", "value": "cus_EXAMPLE123" },
+        { "@type": "PropertyValue", "propertyID": "zendesk:organization", "value": "360000000001" },
+        { "@type": "PropertyValue", "propertyID": "yourco:workspace", "value": "brightline" }
+      ],
+
+      "name": "Brightline Health",
+      "legalName": "Brightline Health Systems, Inc.",
+      "url": "https://brightlinehealth.example",
+      "sameAs": ["https://www.linkedin.com/company/example-brightline-health"],
+      "description": "Regional hospital network with 14 facilities across the Pacific Northwest.",
+      "telephone": "+1-555-010-0142",
+      "foundingDate": "1998",
+      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 4200 },
+      "naics": "622110",
+      "parentOrganization": {
+        "@id": "https://data.yourco.example/accounts/001Ab00000P9aBcAAB",
+        "name": "Cascade Care Partners"
+      },
+      "contactPoint": [
+        {
+          "@type": "PostalAddress",
+          "contactType": "billing",
+          "streetAddress": "500 Example Ave, Suite 1200",
+          "addressLocality": "Portland",
+          "addressRegion": "OR",
+          "postalCode": "97201",
+          "addressCountry": "US",
+          "email": "ap@brightlinehealth.example"
+        },
+        {
+          "@type": "PostalAddress",
+          "contactType": "shipping",
+          "streetAddress": "2200 Example Blvd",
+          "addressLocality": "Beaverton",
+          "addressRegion": "OR",
+          "postalCode": "97005",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "security incidents",
+          "email": "security@brightlinehealth.example"
+        }
+      ],
+
+      "sf:type": "Customer - Direct",
+      "sf:industry": "Healthcare",
+      "sf:rating": "Warm",
+      "sf:ownership": "Subsidiary",
+      "sf:accountSource": "Partner Referral",
+      "sf:annualRevenue": { "@type": "MonetaryAmount", "currency": "USD", "value": 610000000 },
+      "sf:owner": {
+        "@type": "Person",
+        "@id": "https://data.yourco.example/users/005Ab000001aBcDAAU",
+        "name": "Marcus Lindqvist",
+        "jobTitle": "Enterprise Account Executive"
+      },
+      "sf:accountTeam": [
+        {
+          "@type": "Role",
+          "roleName": "Customer Success Manager",
+          "startDate": "2025-07-01",
+          "sf:accountTeam": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/users/005Ab000002eFgHAAU",
+            "name": "Aisha Bello"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Solutions Engineer",
+          "startDate": "2025-02-10",
+          "sf:accountTeam": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/users/005Ab000003iJkLAAU",
+            "name": "Tom Reyes"
+          }
+        }
+      ],
+      "sf:keyContact": [
+        {
+          "@type": "Role",
+          "roleName": "Economic Buyer",
+          "sf:keyContact": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB",
+            "name": "Elena Park",
+            "jobTitle": "Chief Medical Information Officer"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Champion",
+          "sf:keyContact": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB",
+            "name": "Ravi Menon",
+            "jobTitle": "Director, Clinical Applications"
+          }
+        }
+      ],
+
+      "saas:segment": "Enterprise",
+      "saas:lifecycleStage": "Expansion",
+      "saas:customerSince": "2025-07-01",
+      "saas:arr": { "@type": "MonetaryAmount", "currency": "USD", "value": 207000 },
+
+      "saas:health": {
+        "@type": "saas:Health",
+        "saas:asOf": "2026-12-15",
+        "saas:score": { "@type": "QuantitativeValue", "value": 78, "minValue": 0, "maxValue": 100 },
+        "saas:churnRisk": "low",
+        "saas:activeSeats": { "@type": "QuantitativeValue", "value": 301, "unitText": "seat" },
+        "saas:monthlyActiveUsers": 288
+      },
+      "agentInteractionStatistic": {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/UseAction",
+        "userInteractionCount": 18450,
+        "startTime": "2026-11-15T00:00:00Z",
+        "endTime": "2026-12-15T00:00:00Z",
+        "interactionService": {
+          "@type": "SoftwareApplication",
+          "name": "YourCo Platform"
+        }
+      },
+
+      "saas:compliance": {
+        "@type": "saas:ComplianceProfile",
+        "saas:dataResidency": "US",
+        "saas:ssoEnabled": true,
+        "saas:scimEnabled": true,
+        "saas:securityReviewCompleted": "2025-05-20",
+        "saas:securityReviewDue": "2027-05-20",
+        "saas:agreement": [
+          {
+            "@type": "DigitalDocument",
+            "name": "Master Subscription Agreement",
+            "saas:agreementType": "MSA",
+            "dateCreated": "2025-06-27",
+            "url": "https://contracts.yourco.example/brightline/msa.pdf"
+          },
+          {
+            "@type": "DigitalDocument",
+            "name": "Business Associate Agreement",
+            "saas:agreementType": "BAA",
+            "dateCreated": "2025-06-27",
+            "url": "https://contracts.yourco.example/brightline/baa.pdf"
+          },
+          {
+            "@type": "DigitalDocument",
+            "name": "Data Processing Addendum",
+            "saas:agreementType": "DPA",
+            "dateCreated": "2025-06-27",
+            "url": "https://contracts.yourco.example/brightline/dpa.pdf"
+          }
+        ]
+      },
+      "saas:supportPlan": {
+        "@type": "saas:SupportPlan",
+        "name": "Premium Support",
+        "saas:firstResponseTarget": "PT1H"
+      },
+      "saas:techStack": [
+        { "@type": "SoftwareApplication", "name": "Okta", "applicationCategory": "Identity provider" },
+        { "@type": "SoftwareApplication", "name": "Snowflake", "applicationCategory": "Data warehouse" },
+        { "@type": "SoftwareApplication", "name": "Microsoft Teams", "applicationCategory": "Team chat" },
+        { "@type": "SoftwareApplication", "name": "Epic", "applicationCategory": "Electronic health records" }
+      ]
+    },
+
+    {
+      "@type": "saas:Subscription",
+      "@id": "https://data.yourco.example/subscriptions/sub_EXAMPLE8841",
+      "identifier": [
+        { "@type": "PropertyValue", "propertyID": "stripe:subscription", "value": "sub_EXAMPLE8841" },
+        { "@type": "PropertyValue", "propertyID": "salesforce:Contract.ContractNumber", "value": "00000107" }
+      ],
+      "customer": { "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB" },
+      "seller": { "@type": "Organization", "name": "YourCo" },
+      "saas:status": "active",
+      "startDate": "2025-07-01",
+      "endDate": "2027-06-30",
+      "saas:autoRenew": true,
+      "saas:cancellationNoticePeriod": "P90D",
+      "saas:billingInterval": "P1Y",
+      "saas:paymentTerms": "Net 30",
+      "saas:seatsPurchased": { "@type": "QuantitativeValue", "value": 350, "unitText": "seat" },
+      "saas:plan": {
+        "@type": "Offer",
+        "name": "Enterprise",
+        "itemOffered": {
+          "@type": "SoftwareApplication",
+          "name": "YourCo Platform",
+          "applicationCategory": "BusinessApplication"
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 540,
+          "priceCurrency": "USD",
+          "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "seat" },
+          "unitText": "per seat per year",
+          "billingDuration": "P24M"
+        },
+        "addOn": {
+          "@type": "Offer",
+          "name": "Advanced Analytics",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 18000,
+            "priceCurrency": "USD",
+            "unitText": "per year"
+          }
+        }
+      },
+      "saas:totalContractValue": { "@type": "MonetaryAmount", "currency": "USD", "value": 414000 }
+    },
+
+    {
+      "@type": "sf:Opportunity",
+      "@id": "https://data.yourco.example/opportunities/006Ab00000R7tUvAAB",
+      "name": "FY27 Renewal + 100 seats",
+      "sf:account": { "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB" },
+      "sf:type": "Existing Customer - Upgrade",
+      "sf:stageName": "Proposal/Price Quote",
+      "sf:probability": 75,
+      "sf:closeDate": "2027-05-15",
+      "sf:amount": { "@type": "MonetaryAmount", "currency": "USD", "value": 261000 },
+      "saas:arrDelta": { "@type": "MonetaryAmount", "currency": "USD", "value": 54000 },
+      "saas:renews": { "@id": "https://data.yourco.example/subscriptions/sub_EXAMPLE8841" }
+    }
+  ]
+}

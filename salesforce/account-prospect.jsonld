@@ -1,0 +1,456 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "sf": "https://data.yourco.example/ns/salesforce#",
+      "saas": "https://data.yourco.example/ns/saas#",
+      "meddpicc": "https://data.yourco.example/ns/meddpicc#"
+    }
+  ],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB",
+      "identifier": [
+        { "@type": "PropertyValue", "propertyID": "salesforce:Account.Id", "value": "001Ab00000Q1xYzAAB" },
+        { "@type": "PropertyValue", "propertyID": "yourco:trialWorkspace", "value": "brightline-trial" }
+      ],
+
+      "name": "Brightline Health",
+      "legalName": "Brightline Health Systems, Inc.",
+      "url": "https://brightlinehealth.example",
+      "sameAs": ["https://www.linkedin.com/company/example-brightline-health"],
+      "description": "Regional hospital network with 14 facilities across the Pacific Northwest.",
+      "telephone": "+1-555-010-0142",
+      "foundingDate": "1998",
+      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 4200 },
+      "naics": "622110",
+      "parentOrganization": {
+        "@id": "https://data.yourco.example/accounts/001Ab00000P9aBcAAB",
+        "name": "Cascade Care Partners"
+      },
+      "contactPoint": {
+        "@type": "PostalAddress",
+        "contactType": "billing",
+        "streetAddress": "500 Example Ave, Suite 1200",
+        "addressLocality": "Portland",
+        "addressRegion": "OR",
+        "postalCode": "97201",
+        "addressCountry": "US"
+      },
+
+      "sf:type": "Prospect",
+      "sf:industry": "Healthcare",
+      "sf:rating": "Hot",
+      "sf:ownership": "Subsidiary",
+      "sf:accountSource": "Web",
+      "sf:annualRevenue": { "@type": "MonetaryAmount", "currency": "USD", "value": 610000000 },
+      "sf:lastActivityDate": "2026-12-16",
+      "sf:owner": {
+        "@type": "Person",
+        "@id": "https://data.yourco.example/users/005Ab000001aBcDAAU",
+        "name": "Marcus Lindqvist",
+        "jobTitle": "Enterprise Account Executive"
+      },
+      "sf:accountTeam": [
+        {
+          "@type": "Role",
+          "roleName": "Sales Development Rep",
+          "startDate": "2026-10-28",
+          "sf:accountTeam": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/users/005Ab000004mNoPAAU",
+            "name": "Jules Ortega"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Solutions Engineer",
+          "startDate": "2026-11-18",
+          "sf:accountTeam": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/users/005Ab000003iJkLAAU",
+            "name": "Tom Reyes"
+          }
+        }
+      ],
+      "sf:keyContact": [
+        {
+          "@type": "Role",
+          "roleName": "Economic Buyer",
+          "sf:keyContact": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB",
+            "name": "Elena Park",
+            "jobTitle": "Chief Nursing Officer"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Champion",
+          "sf:keyContact": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB",
+            "name": "Ravi Menon",
+            "jobTitle": "Director, Nursing Operations"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Technical Buyer",
+          "sf:keyContact": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/contacts/003Ab00000cUvWxAAB",
+            "name": "Grace Liu",
+            "jobTitle": "Director, IT Applications"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Procurement",
+          "sf:keyContact": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/contacts/003Ab00000dYzAbAAB",
+            "name": "Owen Brooks",
+            "jobTitle": "Strategic Sourcing Manager"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Legal",
+          "sf:keyContact": {
+            "@type": "Person",
+            "@id": "https://data.yourco.example/contacts/003Ab00000eCdEfAAB",
+            "name": "Hannah Cole",
+            "jobTitle": "Associate General Counsel"
+          }
+        }
+      ],
+
+      "saas:segment": "Enterprise",
+      "saas:lifecycleStage": "Evaluation",
+      "saas:icpFit": {
+        "@type": "saas:IcpFit",
+        "saas:asOf": "2026-12-15",
+        "saas:score": { "@type": "QuantitativeValue", "value": 86, "minValue": 0, "maxValue": 100 },
+        "saas:tier": "Tier 1",
+        "saas:fitReason": [
+          "4,000+ employees in hospital care",
+          "Runs Okta and Epic, both with pre-built integrations",
+          "Parent organization owns 3 more hospital networks"
+        ]
+      },
+      "saas:intent": {
+        "@type": "saas:IntentSignal",
+        "saas:asOf": "2026-12-14",
+        "saas:score": { "@type": "QuantitativeValue", "value": 72, "minValue": 0, "maxValue": 100 },
+        "saas:topic": [
+          { "@type": "DefinedTerm", "name": "Nurse scheduling software" },
+          { "@type": "DefinedTerm", "name": "Agency staffing cost reduction" }
+        ]
+      },
+      "saas:trial": {
+        "@type": "saas:Trial",
+        "startDate": "2026-12-02",
+        "endDate": "2027-01-15",
+        "saas:signedUpUsers": 23,
+        "saas:activatedUsers": 17,
+        "saas:pqlScore": { "@type": "QuantitativeValue", "value": 81, "minValue": 0, "maxValue": 100 },
+        "saas:milestoneReached": [
+          { "@type": "DefinedTerm", "name": "Imported staff roster", "saas:reachedOn": "2026-12-03" },
+          { "@type": "DefinedTerm", "name": "Connected Okta SSO", "saas:reachedOn": "2026-12-05" },
+          { "@type": "DefinedTerm", "name": "Published first schedule", "saas:reachedOn": "2026-12-09" }
+        ]
+      },
+      "agentInteractionStatistic": {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/UseAction",
+        "userInteractionCount": 412,
+        "startTime": "2026-12-02T00:00:00Z",
+        "endTime": "2026-12-16T00:00:00Z",
+        "interactionService": { "@type": "SoftwareApplication", "name": "YourCo Platform" }
+      },
+      "saas:potentialSeats": { "@type": "QuantitativeValue", "value": 900, "unitText": "seat" },
+      "saas:potentialArr": { "@type": "MonetaryAmount", "currency": "USD", "value": 504000 },
+      "saas:techStack": [
+        { "@type": "SoftwareApplication", "name": "Okta", "applicationCategory": "Identity provider" },
+        { "@type": "SoftwareApplication", "name": "Epic", "applicationCategory": "Electronic health records" },
+        { "@type": "SoftwareApplication", "name": "Microsoft Excel", "applicationCategory": "Spreadsheet (current scheduling tool)" }
+      ]
+    },
+
+    {
+      "@type": "sf:Opportunity",
+      "@id": "https://data.yourco.example/opportunities/006Ab00000S8wXyAAB",
+      "name": "Brightline Health: Workforce Scheduling (land)",
+      "sf:account": { "@id": "https://data.yourco.example/accounts/001Ab00000Q1xYzAAB" },
+      "sf:type": "New Customer",
+      "sf:stageName": "Id. Decision Makers",
+      "sf:probability": 60,
+      "sf:forecastCategory": "Best Case",
+      "sf:closeDate": "2027-03-31",
+      "sf:amount": { "@type": "MonetaryAmount", "currency": "USD", "value": 207000 },
+      "sf:nextStep": "Business case review with CNO and Finance on 2027-01-12",
+
+      "saas:proposedSeats": { "@type": "QuantitativeValue", "value": 350, "unitText": "seat" },
+      "saas:proposedPlan": {
+        "@type": "Offer",
+        "name": "Enterprise",
+        "itemOffered": {
+          "@type": "SoftwareApplication",
+          "name": "YourCo Platform",
+          "applicationCategory": "BusinessApplication"
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 540,
+          "priceCurrency": "USD",
+          "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "seat" },
+          "unitText": "per seat per year",
+          "billingDuration": "P24M"
+        },
+        "addOn": {
+          "@type": "Offer",
+          "name": "Advanced Analytics",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 18000,
+            "priceCurrency": "USD",
+            "unitText": "per year"
+          }
+        }
+      },
+
+      "meddpicc:lastReviewed": "2026-12-16",
+      "meddpicc:reviewedBy": { "@id": "https://data.yourco.example/users/005Ab000001aBcDAAU" },
+
+      "meddpicc:metrics": {
+        "@type": "meddpicc:Metrics",
+        "meddpicc:score": 2,
+        "meddpicc:metric": [
+          {
+            "@type": "meddpicc:Metric",
+            "name": "Annual agency nurse spend",
+            "meddpicc:baseline": { "@type": "MonetaryAmount", "currency": "USD", "value": 9600000 },
+            "meddpicc:target": { "@type": "MonetaryAmount", "currency": "USD", "value": 7200000 },
+            "meddpicc:confirmedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB" }
+          },
+          {
+            "@type": "meddpicc:Metric",
+            "name": "Scheduling time per unit manager",
+            "meddpicc:baseline": { "@type": "QuantitativeValue", "value": 6, "unitText": "hours per week" },
+            "meddpicc:target": { "@type": "QuantitativeValue", "value": 2, "unitText": "hours per week" },
+            "meddpicc:confirmedBy": { "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB" }
+          }
+        ],
+        "meddpicc:evidence": "Champion supplied FY26 agency spend and a time study from 3 units.",
+        "meddpicc:gap": "Finance hasn't validated the agency-spend model."
+      },
+
+      "meddpicc:economicBuyer": {
+        "@type": "meddpicc:EconomicBuyer",
+        "meddpicc:score": 2,
+        "meddpicc:person": { "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB" },
+        "meddpicc:lastMet": "2026-12-04",
+        "meddpicc:budgetStatus": "Requested in FY27 operating plan; amount not confirmed",
+        "meddpicc:evidence": "Confirmed in discovery call that the CNO owns the staffing-technology budget.",
+        "meddpicc:gap": "One meeting so far; she hasn't agreed to the metrics or timeline."
+      },
+
+      "meddpicc:decisionCriteria": {
+        "@type": "meddpicc:DecisionCriteria",
+        "meddpicc:score": 2,
+        "meddpicc:criterion": [
+          { "@type": "meddpicc:Criterion", "name": "Signs a HIPAA BAA", "meddpicc:category": "compliance", "meddpicc:priority": "must-have", "meddpicc:ourPosition": "strong" },
+          { "@type": "meddpicc:Criterion", "name": "Two-way Epic staff data integration", "meddpicc:category": "technical", "meddpicc:priority": "must-have", "meddpicc:ourPosition": "parity" },
+          { "@type": "meddpicc:Criterion", "name": "Okta SSO and SCIM provisioning", "meddpicc:category": "technical", "meddpicc:priority": "must-have", "meddpicc:ourPosition": "strong" },
+          { "@type": "meddpicc:Criterion", "name": "Live in all 14 facilities within 90 days", "meddpicc:category": "business", "meddpicc:priority": "high", "meddpicc:ourPosition": "weak" },
+          { "@type": "meddpicc:Criterion", "name": "Mobile self-scheduling for nurses", "meddpicc:category": "business", "meddpicc:priority": "nice-to-have", "meddpicc:ourPosition": "strong" }
+        ],
+        "meddpicc:evidence": "Criteria list shared by the technical buyer in the RFI on 2026-12-10.",
+        "meddpicc:gap": "Weighting not shared; 90-day rollout is our weakest point."
+      },
+
+      "meddpicc:decisionProcess": {
+        "@type": "meddpicc:DecisionProcess",
+        "meddpicc:score": 2,
+        "meddpicc:steps": {
+          "@type": "ItemList",
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "ReviewAction",
+                "name": "Technical evaluation in trial workspace",
+                "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000cUvWxAAB" },
+                "actionStatus": "https://schema.org/CompletedActionStatus",
+                "endTime": "2026-12-12T17:00:00-08:00"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "VoteAction",
+                "name": "Nursing leadership committee recommendation",
+                "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB" },
+                "actionStatus": "https://schema.org/PotentialActionStatus",
+                "meddpicc:targetDate": "2027-02-05"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "AuthorizeAction",
+                "name": "CFO budget approval",
+                "agent": { "@type": "Person", "jobTitle": "Chief Financial Officer" },
+                "actionStatus": "https://schema.org/PotentialActionStatus",
+                "meddpicc:targetDate": "2027-02-20"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "ChooseAction",
+                "name": "Vendor selection (verbal commit)",
+                "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB" },
+                "actionStatus": "https://schema.org/PotentialActionStatus",
+                "meddpicc:targetDate": "2027-02-27"
+              }
+            }
+          ]
+        },
+        "meddpicc:evidence": "Process described by champion on 2026-12-09.",
+        "meddpicc:gap": "CFO not yet identified by name; unclear whether contracts over $200K need board approval."
+      },
+
+      "meddpicc:paperProcess": {
+        "@type": "meddpicc:PaperProcess",
+        "meddpicc:score": 1,
+        "meddpicc:contractPaper": "customer",
+        "meddpicc:signatory": { "@type": "Person", "jobTitle": "Chief Financial Officer" },
+        "meddpicc:procurementContact": { "@id": "https://data.yourco.example/contacts/003Ab00000dYzAbAAB" },
+        "meddpicc:legalContact": { "@id": "https://data.yourco.example/contacts/003Ab00000eCdEfAAB" },
+        "meddpicc:typicalCycle": "P45D",
+        "meddpicc:steps": {
+          "@type": "ItemList",
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "ReviewAction",
+                "name": "Vendor security risk assessment",
+                "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000cUvWxAAB" },
+                "actionStatus": "https://schema.org/ActiveActionStatus",
+                "startTime": "2026-12-11T09:00:00-08:00",
+                "meddpicc:targetDate": "2027-01-20"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "Action",
+                "name": "BAA on customer template",
+                "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000eCdEfAAB" },
+                "actionStatus": "https://schema.org/PotentialActionStatus"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "Action",
+                "name": "MSA redlines on customer paper",
+                "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000eCdEfAAB" },
+                "actionStatus": "https://schema.org/PotentialActionStatus"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "Action",
+                "name": "Supplier registration and PO issued",
+                "agent": { "@id": "https://data.yourco.example/contacts/003Ab00000dYzAbAAB" },
+                "actionStatus": "https://schema.org/PotentialActionStatus"
+              }
+            }
+          ]
+        },
+        "meddpicc:evidence": "Procurement said a typical software purchase takes 45 days from verbal to PO.",
+        "meddpicc:gap": "No procurement calendar yet; a 45-day cycle after a 2027-02-27 verbal lands after the 2027-03-31 close date."
+      },
+
+      "meddpicc:identifiedPain": {
+        "@type": "meddpicc:IdentifiedPain",
+        "meddpicc:score": 3,
+        "meddpicc:pain": [
+          {
+            "@type": "meddpicc:Pain",
+            "name": "Agency nurse overspend",
+            "meddpicc:impact": { "@type": "MonetaryAmount", "currency": "USD", "value": 9600000 },
+            "meddpicc:feltBy": { "@id": "https://data.yourco.example/contacts/003Ab00000aMnOpAAB" }
+          },
+          {
+            "@type": "meddpicc:Pain",
+            "name": "Schedules built by hand in spreadsheets",
+            "meddpicc:feltBy": { "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB" }
+          }
+        ],
+        "meddpicc:compellingEvent": {
+          "@type": "Event",
+          "name": "FY27 budget year starts; agency-spend cut is a board goal",
+          "startDate": "2027-04-01"
+        },
+        "meddpicc:evidence": "Economic buyer named agency spend as her top FY27 priority on 2026-12-04.",
+        "meddpicc:gap": "None."
+      },
+
+      "meddpicc:champion": {
+        "@type": "meddpicc:Champion",
+        "meddpicc:score": 2,
+        "meddpicc:person": { "@id": "https://data.yourco.example/contacts/003Ab00000bQrStAAB" },
+        "meddpicc:status": "tested",
+        "meddpicc:influence": "Trusted by the CNO; no budget authority",
+        "meddpicc:personalWin": "Gives his unit managers back about 4 hours a week",
+        "meddpicc:evidence": "Got us a meeting with the economic buyer on 2026-12-04.",
+        "meddpicc:gap": "Hasn't yet presented our case internally without us in the room."
+      },
+
+      "meddpicc:competition": {
+        "@type": "meddpicc:Competition",
+        "meddpicc:score": 2,
+        "meddpicc:competitor": [
+          {
+            "@type": "meddpicc:CompetitivePosition",
+            "name": "Status quo: spreadsheets plus agency staff",
+            "meddpicc:status": "incumbent",
+            "meddpicc:ourEdge": "Quantified agency-spend savings"
+          },
+          {
+            "@type": "meddpicc:CompetitivePosition",
+            "meddpicc:organization": { "@type": "Organization", "name": "RivalCo Workforce", "url": "https://rivalco.example" },
+            "meddpicc:status": "shortlisted",
+            "meddpicc:theirEdge": "Already used by the parent organization",
+            "meddpicc:ourEdge": "Native Epic integration and faster rollout"
+          },
+          {
+            "@type": "meddpicc:CompetitivePosition",
+            "name": "Internal build on the EHR scheduling module",
+            "meddpicc:status": "considered",
+            "meddpicc:ourEdge": "IT has no capacity until FY28"
+          }
+        ],
+        "meddpicc:evidence": "Champion and technical buyer both named the shortlist.",
+        "meddpicc:gap": "Haven't seen RivalCo's pricing or how the parent organization's contract is structured."
+      }
+    }
+  ]
+}

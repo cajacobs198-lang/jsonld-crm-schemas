@@ -1,0 +1,213 @@
+{
+  "@context": [
+    "https://schema.org",
+    { "rec": "https://example.com/ns/recruiting#" }
+  ],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://talent.example.com/candidates/c-10482#person",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ats-candidate-id",
+        "value": "C-10482"
+      },
+      "name": "Jordan Rivera",
+      "givenName": "Jordan",
+      "familyName": "Rivera",
+      "pronouns": "they/them",
+      "jobTitle": "Senior Backend Engineer",
+      "description": "Backend engineer focused on high-throughput logistics systems.",
+      "email": "jordan.rivera@example.com",
+      "telephone": "+1-555-010-0199",
+      "homeLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Denver",
+          "addressRegion": "CO",
+          "addressCountry": "US"
+        }
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/example-jordan-rivera",
+        "https://github.com/example-jrivera"
+      ],
+      "knowsLanguage": [
+        { "@type": "Language", "name": "English", "alternateName": "en" },
+        { "@type": "Language", "name": "Spanish", "alternateName": "es" }
+      ],
+
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Software Developer",
+        "occupationalCategory": {
+          "@type": "CategoryCode",
+          "codeValue": "15-1252.00",
+          "inCodeSet": "https://www.onetonline.org/"
+        }
+      },
+
+      "skills": [
+        {
+          "@type": "Role",
+          "skills": {
+            "@type": "DefinedTerm",
+            "@id": "https://example.com/taxonomy/skills/go",
+            "name": "Go (programming language)",
+            "inDefinedTermSet": "https://example.com/taxonomy/skills"
+          },
+          "startDate": "2018",
+          "rec:proficiency": "expert",
+          "rec:lastUsed": "2026-12"
+        },
+        {
+          "@type": "Role",
+          "skills": {
+            "@type": "DefinedTerm",
+            "@id": "https://example.com/taxonomy/skills/postgresql",
+            "name": "PostgreSQL",
+            "inDefinedTermSet": "https://example.com/taxonomy/skills"
+          },
+          "startDate": "2016",
+          "rec:proficiency": "advanced",
+          "rec:lastUsed": "2026-12"
+        },
+        {
+          "@type": "Role",
+          "skills": {
+            "@type": "DefinedTerm",
+            "@id": "https://example.com/taxonomy/skills/kubernetes",
+            "name": "Kubernetes",
+            "inDefinedTermSet": "https://example.com/taxonomy/skills"
+          },
+          "startDate": "2021",
+          "rec:proficiency": "intermediate",
+          "rec:lastUsed": "2026-10"
+        }
+      ],
+
+      "worksFor": {
+        "@type": "EmployeeRole",
+        "roleName": "Senior Backend Engineer",
+        "startDate": "2022-03",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Acme Logistics",
+          "url": "https://acme-logistics.example.com"
+        }
+      },
+      "alumniOf": [
+        {
+          "@type": "EmployeeRole",
+          "roleName": "Software Engineer",
+          "startDate": "2018-06",
+          "endDate": "2022-02",
+          "alumniOf": {
+            "@type": "Organization",
+            "name": "Northwind Freight",
+            "url": "https://northwind.example.com"
+          }
+        },
+        {
+          "@type": "OrganizationRole",
+          "startDate": "2014-09",
+          "endDate": "2018-05",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Example State University"
+          }
+        }
+      ],
+
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "B.S. Computer Science",
+        "credentialCategory": "degree",
+        "educationalLevel": "Bachelor's",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Example State University"
+        },
+        "dateCreated": "2018-05"
+      },
+      "hasCertification": {
+        "@type": "Certification",
+        "name": "Certified Kubernetes Administrator (CKA)",
+        "issuedBy": { "@type": "Organization", "name": "The Linux Foundation" },
+        "certificationIdentification": "EXAMPLE-0001",
+        "certificationStatus": "https://schema.org/CertificationActive",
+        "validFrom": "2025-04-10",
+        "expires": "2027-04-10"
+      },
+
+      "rec:workAuthorization": {
+        "@type": "rec:WorkAuthorization",
+        "rec:country": "US",
+        "rec:requiresSponsorship": false
+      },
+      "rec:availability": {
+        "@type": "rec:Availability",
+        "rec:noticePeriod": "P2W",
+        "rec:availableFrom": "2027-01-15"
+      },
+      "rec:jobPreferences": {
+        "@type": "rec:JobPreferences",
+        "rec:desiredJobTitle": ["Staff Engineer", "Senior Backend Engineer"],
+        "employmentType": "FULL_TIME",
+        "jobLocationType": "TELECOMMUTE",
+        "rec:desiredLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Denver",
+            "addressRegion": "CO",
+            "addressCountry": "US"
+          }
+        },
+        "rec:willingToRelocate": false,
+        "baseSalary": {
+          "@type": "MonetaryAmount",
+          "currency": "USD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "minValue": 180000,
+            "maxValue": 210000,
+            "unitText": "YEAR"
+          }
+        }
+      },
+      "rec:consent": {
+        "@type": "rec:Consent",
+        "rec:lawfulBasis": "consent",
+        "rec:grantedOn": "2026-11-02",
+        "rec:retainUntil": "2028-11-02",
+        "rec:talentPoolOptIn": true
+      }
+    },
+
+    {
+      "@type": "ApplyAction",
+      "@id": "https://talent.example.com/applications/a-5531",
+      "agent": { "@id": "https://talent.example.com/candidates/c-10482#person" },
+      "object": {
+        "@type": "JobPosting",
+        "@id": "https://careers.example.com/jobs/4417",
+        "title": "Staff Platform Engineer"
+      },
+      "startTime": "2026-12-01T15:04:00Z",
+      "actionStatus": "https://schema.org/ActiveActionStatus",
+      "participant": {
+        "@type": "Person",
+        "name": "Sam Okafor",
+        "jobTitle": "Technical Recruiter"
+      },
+      "rec:stage": "onsite-interview",
+      "rec:source": "employee-referral",
+      "rec:referredBy": {
+        "@type": "Person",
+        "name": "Priya Natarajan"
+      }
+    }
+  ]
+}
