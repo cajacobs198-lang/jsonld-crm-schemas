@@ -1,6 +1,6 @@
 # JSON-LD CRM schemas
 
-Example JSON-LD schemas for go-to-market data, built on [schema.org](https://schema.org) with small, clearly marked extensions. The files share IDs, so together they form one connected graph about a fictional SaaS company (YourCo) selling workforce scheduling to hospital networks.
+Example JSON-LD schemas for go-to-market data, built on [schema.org](https://schema.org) with small, clearly marked extensions. Seven CRM examples share IDs to form a graph about a fictional SaaS company (YourCo) selling workforce scheduling to hospital networks.
 
 | File | What it models |
 |---|---|
@@ -15,7 +15,15 @@ Example JSON-LD schemas for go-to-market data, built on [schema.org](https://sch
 
 All people, companies and figures in the examples are fictional.
 
-## One connected graph
+The eighth file is a standalone recruiting example. My essay [Why a Whale Isn’t a Fish, and What That Means for Your Data Model](https://github.com/cajacobs198-lang/Writing/blob/main/why-a-whale-isnt-a-fish-and-what-that-means-for-your-data-model.md) explains why the categories we choose matter.
+
+## One account, two points in time
+
+The prospect is rated Hot during evaluation. The same organization is rated Warm as a customer during expansion. The checker keeps both snapshots and uses the prospect record for the original fit assessment. Its combined view keeps complementary properties and selects the customer value for explicitly listed changes. Unexpected conflicts fail validation and identify the field and files involved.
+
+Run `python3 -m unittest discover -s scripts` to test both states, reversed file order, conflicting data and mismatched IDs.
+
+## How the CRM examples connect
 
 Each newer file answers a question an older one leaves open:
 

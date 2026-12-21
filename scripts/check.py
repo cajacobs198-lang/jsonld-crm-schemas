@@ -51,15 +51,41 @@ def walk(x):
             yield from walk(v)
 
 
+PROSPECT = Path("salesforce/account-prospect.jsonld")
+CUSTOMER = Path("salesforce/account-customer.jsonld")
+STATES = {PROSPECT: ("Prospect", "Evaluation"), CUSTOMER: ("Customer - Direct", "Expansion")}
+CHANGING_FIELDS = {
+    "identifier", "contactPoint", "sf:type", "sf:rating", "sf:accountSource",
+    "sf:accountTeam", "sf:keyContact", "saas:lifecycleStage",
+    "agentInteractionStatistic", "saas:techStack",
+}
+
+
 class Graph:
-    """Every node with an @id, merged across files (first value for a key wins)."""
+    """Keep both account snapshots and validate a deterministic combined view."""
 
     def __init__(self, docs):
         self.nodes = defaultdict(dict)
         self.refs = []
         self.untyped = defaultdict(list)
-        for file, doc in docs.items():
-            for n in walk(doc):
+        self.snapshots = {}
+        self.conflicts = []
+        owners = {}
+        for file, (kind, stage) in STATES.items():
+            records = [n for n in docs.get(file, {}).get("@graph", [])
+                       if n.get("sf:type") == kind and n.get("@id")]
+            if len(records) != 1 or records[0].get("saas:lifecycleStage") != stage:
+                self.conflicts.append(f"{file}: expected one {kind} account in {stage}")
+            else:
+                self.snapshots[file] = records[0]
+        ids = {n["@id"] for n in self.snapshots.values()}
+        if len(ids) > 1:
+            self.conflicts.append("Prospect and customer must use the same account ID")
+
+        # Process both snapshots before extensions, independent of directory order.
+        order = [PROSPECT, CUSTOMER] + sorted(set(docs) - set(STATES))
+        for file in order:
+            for n in walk(docs.get(file, {})):
                 nid = n.get("@id")
                 if nid is None:
                     for t in as_list(n.get("@type")):
@@ -67,8 +93,19 @@ class Graph:
                 elif len(n) == 1:
                     self.refs.append((file, nid))
                 else:
+                    node = self.nodes[nid]
                     for k, v in n.items():
-                        self.nodes[nid].setdefault(k, v)
+                        if k in node and node[k] != v:
+                            previous = owners[nid, k]
+                            allowed = (previous == PROSPECT and file == CUSTOMER
+                                       and n is self.snapshots.get(CUSTOMER)
+                                       and nid in ids and len(ids) == 1
+                                       and k in CHANGING_FIELDS)
+                            if not allowed:
+                                self.conflicts.append(f"{nid} {k} differs in {previous} and {file}")
+                                continue
+                        node[k] = v
+                        owners[nid, k] = file
 
     def get(self, v):
         return self.nodes.get(ref(v) or v, {})
@@ -151,6 +188,9 @@ def check_icp(g):
         tiers = sorted(icp["saas:tierScheme"]["hasDefinedTerm"], key=lambda t: -t["saas:minScore"])
         tier = next(t["name"] for t in tiers if score >= t["saas:minScore"])
         acct = g.get(a["saas:account"])
+        prospect = g.snapshots.get(PROSPECT)
+        if prospect and prospect["@id"] == ref(a["saas:account"]):
+            acct = prospect
         stored = acct.get("saas:icpFit", {})
         ok = amount(stored, "saas:score") == score and stored.get("saas:tier") == tier
         print(f"  {acct.get('name')}: {score}/{sum(points.values())} = {tier}; "
@@ -252,6 +292,7 @@ def main():
     print(f"Loaded {len(docs)} files (as of {args.as_of})")
 
     g = Graph(docs)
+    problems.extend(g.conflicts)
     check_references(g)
     check_pricing(g)
     check_meddpicc(g)
