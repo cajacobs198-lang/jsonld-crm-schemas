@@ -1,6 +1,19 @@
 # JSON-LD CRM schemas
 
-Example JSON-LD schemas for go-to-market data, built on [schema.org](https://schema.org) with small, clearly marked extensions. Seven CRM examples share IDs to form a graph about a fictional SaaS company (YourCo) selling workforce scheduling to hospital networks.
+**How much new revenue is in a $261,000 renewal opportunity?** In this fictional example, Brightline Health already pays $207,000 a year. The rep is proposing 100 additional seats worth **$54,000 in additional annual revenue**. Counting the entire renewal as expansion would overstate the opportunity by $207,000.
+
+| What to inspect | [During evaluation](salesforce/account-prospect.jsonld) | [As a customer](salesforce/account-customer.jsonld) |
+| --- | --- | --- |
+| Salesforce account ID | `001Ab00000Q1xYzAAB` | `001Ab00000Q1xYzAAB` |
+| Account rating | Hot | Warm |
+| Opportunity | $207,000 in new business | $261,000 renewal with upgrade |
+| Linked identifiers | Trial workspace | Stripe customer `cus_EXAMPLE123`, workspace and Zendesk organization |
+
+The account keeps its identity. Each deal gets its own ID. The [validation script](scripts/check.py) preserves both snapshots so a later rating change doesn’t rewrite the original evaluation.
+
+## Explore the model
+
+Seven linked examples follow a fictional workforce scheduling company selling to hospital networks. They use [schema.org](https://schema.org) with small extensions for Salesforce, SaaS metrics and sales qualification.
 
 | File | What it models |
 |---|---|
@@ -19,13 +32,13 @@ The eighth file is a standalone recruiting example. My essay [Why a Whale Isn’
 
 ## One account, two points in time
 
-The prospect is rated Hot during evaluation. The same organization is rated Warm as a customer during expansion. The checker keeps both snapshots and uses the prospect record for the original fit assessment. Its combined view keeps complementary properties and selects the customer value for explicitly listed changes. Unexpected conflicts fail validation and identify the field and files involved.
+The checker uses the prospect record for the original fit assessment. Its combined view keeps complementary properties and selects the customer value for explicitly listed changes. Unexpected conflicts fail validation and identify the field and files involved.
 
 Run `python3 -m unittest discover -s scripts` to test both states, reversed file order, conflicting data and mismatched IDs.
 
 ## How the CRM examples connect
 
-Each newer file answers a question an older one leaves open:
+Follow the buying committee through the linked examples.
 
 - The prospect's MEDDPICC says the **CFO approval has no named contact**. `warm-paths` names the CFO and ranks three routes to an introduction.
 - The best backup route runs through a customer advocate, but `reference-program` shows **she has used up this quarter's reference calls**.
